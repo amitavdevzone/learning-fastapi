@@ -42,7 +42,7 @@ def understand_tenacity():
     call_api_exponential_retry()
 
 
-@retry(stop=stop_after_attempt(5), reraise=True)
+@retry(stop=stop_after_attempt(10), reraise=True)
 def call_api_with_retry():
     request = requests.get("http://localhost:8000/api/sample")
     if request.status_code > 400:
@@ -58,7 +58,7 @@ def call_api_and_stop():
         raise Exception("API call failed")
     return request.status_code   
 
-@retry(stop=stop_after_delay(10) | stop_after_attempt(3), reraise=True)
+@retry(stop=stop_after_delay(10) | stop_after_attempt(600), reraise=True)
 def call_api_delay_and_stop():
     request = requests.get("http://localhost:8000/api/sample")
     if request.status_code > 400:
@@ -67,7 +67,7 @@ def call_api_delay_and_stop():
     return request.status_code   
 
 @retry(
-    stop=stop_after_attempt(3), 
+    stop=stop_after_attempt(5), 
     wait=wait_fixed(2), 
     reraise=True
 )
@@ -80,7 +80,7 @@ def call_api_wait_and_retry():
 
 
 @retry(
-    stop=stop_after_attempt(5),
+    stop=stop_after_attempt(7),
     wait=wait_exponential(multiplier=1, min=2, max=20),
     reraise=True
 )
